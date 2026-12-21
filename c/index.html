@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two-Minute Drill – You've been challenged</title>
 <meta name="description" content="A friend challenged you to beat their drive in Two-Minute Drill, the daily football strategy game.">
+<script>
+  // Smart App Banner: if the app is installed, its Open button goes straight to this challenge.
+  var code = new URLSearchParams(location.search).get('c');
+  if (!code || !/^[0-9a-z.]+$/i.test(code)) code = null;
+  var banner = document.createElement('meta');
+  banner.name = 'apple-itunes-app';
+  banner.content = 'app-id=6834965974' + (code ? ', app-argument=twominutedrill://challenge?c=' + code : '');
+  document.head.appendChild(banner);
+</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Two-Minute Drill: Football">
+<meta property="og:url" content="https://yappat.github.io/two-minute-drill/c/">
+<meta property="og:title" content="Can you beat my drive?">
+<meta property="og:description" content="Same situation, same defense. Read it, call the plays and beat the clock. Free on iPhone.">
+<meta property="og:image" content="https://yappat.github.io/two-minute-drill/images/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Down 4 with 1:12 left. What would you call? Two-Minute Drill: Football, free on the App Store.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../images/icon.png">
 <style>
   :root { --bg: #F2F5EF; --text: #0E1A16; --muted: #5B6F66; --accent: #FFD23F; --card: #FFFFFF; --line: #D5DED8; }
@@ -24,7 +43,9 @@
   .grid { font-size: 22px; letter-spacing: 2px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; display: inline-block; line-height: 1.5; }
 </style>
 <style>
-  .btn { display: block; text-align: center; background: var(--accent); color: #1A1A1A; font-weight: 700; text-decoration: none; padding: 14px 18px; border-radius: 12px; margin: 22px 0 10px; }
+  .btn { display: block; text-align: center; background: var(--accent); color: #1A1A1A; font-weight: 700; font-size: 19px; text-decoration: none; padding: 16px 18px; border-radius: 14px; margin: 22px 0 8px; }
+  .btn.quiet { background: var(--card); color: var(--text); border: 1px solid var(--line); font-size: 17px; margin-top: 10px; }
+  .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
   .icon { width: 88px; height: 88px; border-radius: 20px; display: block; margin-bottom: 18px; }
 </style>
 </head>
@@ -34,14 +55,13 @@
   <span class="tag">Two-Minute Drill</span>
   <h1>You've been challenged</h1>
   <p class="lead">A friend played a late-game drive and wants to see if you can do better: same situation, same defense. Read the coverage, call the plays, beat the clock.</p>
-  <a class="btn" id="open" href="twominutedrill://challenge">Open the challenge in the app</a>
-  <p class="small">Don't have the app yet? <a href="../">Get Two-Minute Drill</a>, then come back to this link and tap the button again.</p>
+  <a class="btn" href="https://apps.apple.com/app/id6834965974">Get the free app</a>
+  <a class="btn quiet" id="open" href="twominutedrill://challenge">I have it: open the challenge</a>
+  <p class="small">New here? Install the app, then come back to this link and tap “open the challenge” to play the same drive. iPhone only.</p>
   <nav><a href="../">About the game</a><a href="../support/">Support</a></nav>
 </main>
 <script>
-  // Pass the challenge code (?c=...) through to the app link.
-  var c = new URLSearchParams(location.search).get('c');
-  if (c && /^[0-9a-z.]+$/i.test(c)) document.getElementById('open').href = 'twominutedrill://challenge?c=' + encodeURIComponent(c);
+  if (code) document.getElementById('open').href = 'twominutedrill://challenge?c=' + code;
 </script>
 </body>
 </html>
